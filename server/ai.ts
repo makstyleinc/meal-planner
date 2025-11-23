@@ -1,6 +1,6 @@
 "use server";
 
-import { openai } from "@ai-sdk/openai";
+import { google } from "@ai-sdk/google";
 import { generateObject } from "ai";
 import { z } from "zod";
 
@@ -12,8 +12,8 @@ import { addDailyPlanAndMeals, getTotalTokens } from "@/lib/queries";
 import { mealPlannerSchema, mealPlanSchema } from "./schemas";
 import { getUserSession } from "./users";
 
-if (!process.env.OPENAI_API_KEY) {
-  throw "No OpenAI API Key";
+if (!process.env.GOOGLE_GENERATIVE_AI_API_KEY) {
+  throw "No Google API Key";
 }
 
 export async function getMealPlan(input: z.infer<typeof mealPlannerSchema>) {
@@ -31,7 +31,7 @@ export async function getMealPlan(input: z.infer<typeof mealPlannerSchema>) {
     }
 
     const result = await generateObject({
-      model: openai("gpt-4o-mini-2024-07-18", {
+      model: google("gemini-1.5-pro-latest", {
         structuredOutputs: true,
       }),
       schemaName: "mealPlan",

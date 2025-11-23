@@ -30,15 +30,15 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ### Configuration
 
-Create a copy of the provided `.env.example` file and name it `.env`. Fill in the required OpenAI API Key in the newly created `.env` file or copy the below content to the .env file
+Create a copy of the provided `.env.example` file and name it `.env`. Fill in the required Google API Key in the newly created `.env` file or copy the below content to the .env file
 
 ```bash
 # App
 APP_ENV=development
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 
-# OpenAI
-OPENAI_API_KEY=your_openai_api_key
+# Google
+GOOGLE_GENERATIVE_AI_API_KEY=your_google_api_key
 
 # Better Auth
 BETTER_AUTH_SECRET=your_better_auth_secret

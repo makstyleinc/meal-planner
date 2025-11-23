@@ -47,73 +47,54 @@ export const getUserSession = async () => {
     };
 }
 
-export const signIn = async (_: unknown, formData: FormData): Promise<{
-    errors: Record<string, string[]>;
-    values: Record<string, string>;
-    redirect?: string;
+export const signIn = async (email: string, password: string): Promise<{
+    success: boolean;
+    message: string;
 }> => {
-    const formValues = {
-        email: formData.get("email") as string,
-        password: formData.get("password") as string,
-    }
-
     try {
-        const signInResult = await auth.api.signInEmail({
+        await auth.api.signInEmail({
             body: {
-                email: formValues.email,
-                password: formValues.password,
+                email: email,
+                password: password,
             },
 
         })
 
         return {
-            errors: {},
-            values: {
-                text: "Successfully signed in.",
-            },
-            redirect: "/dashboard/meal-planner",
+            success: true,
+            message: "Successfully signed in.",
         }
     } catch (e: unknown) {
         const error = e as Error;
         return {
-            errors: { message: [error.message || 'An unknown error occurred'] },
-            values: {},
+            success: false,
+            message: error.message || 'An unknown error occurred',
         }
     }
 }
 
-export const signUp = async (_: unknown, formData: FormData): Promise<{
-    errors: Record<string, string[]>;
-    values: Record<string, string>;
-    redirect?: string;
+export const signUp = async (email: string, password: string, name: string): Promise<{
+    success: boolean;
+    message: string;
 }> => {
-    const formValues = {
-        email: formData.get("email") as string,
-        password: formData.get("password") as string,
-        name: formData.get("name") as string,
-    }
-
     try {
-        const signUpResult = await auth.api.signUpEmail({
+        await auth.api.signUpEmail({
             body: {
-                email: formValues.email,
-                password: formValues.password,
-                name: formValues.name,
+                email: email,
+                password: password,
+                name: name,
             }
         })
 
         return {
-            errors: {},
-            values: {
-                text: "Successfully signed up.",
-            },
-            redirect: "/dashboard/meal-planner",
+            success: true,
+            message: "Successfully signed up.",
         }
-    } catch (e) {
+    } catch (e: unknown) {
         const error = e as Error;
         return {
-            errors: { message: [error.message || 'An unknown error occurred'] },
-            values: {},
+            success: false,
+            message: error.message || 'An unknown error occurred',
         }
     }
 }
@@ -151,4 +132,3 @@ export const updateProfile = async (data: z.infer<typeof userSchema>) => {
         }
     }
 }
-
